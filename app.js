@@ -1,5 +1,5 @@
 // ============================================================
-// RACQUET RETREAT 2027 — app
+// RACQUET RETREAT 2027 — archive page (winter options, ballots, idea board)
 // Sections: 1 setup · 2 storage (Firebase or demo) · 3 resort cards
 // 4 ballot · 5 group board and plan · 6 idea board · 7 card comments · 8 start
 // ============================================================
@@ -156,7 +156,8 @@ function sideCards(sport) {
   }).join("");
 }
 function renderSomeday() { $("cards").innerHTML = sideCards("someday"); }
-function renderJune() {
+function renderJune() {   // June lives on index.html (main.js); skipped on the archive page
+  if (!$("juneCards")) return;
   $("juneTalk").innerHTML = talkBlock({ id: "june-talk", name: "the June trip" }, "Group conversation");
   $("juneCards").innerHTML = sideCards("june");
 }
@@ -232,7 +233,7 @@ cards.addEventListener("submit", async (e) => {
   catch (err) { alertCard(f, "Couldn't post that. Try again."); }
 });
 }
-wireCards($("cards")); wireCards($("june"));
+wireCards($("cards")); if ($("june")) wireCards($("june"));
 function alertCard(el, msg) { const s = document.createElement("span"); s.className = "status err"; s.textContent = " " + msg; el.after(s); setTimeout(() => s.remove(), 4000); }
 
 // ---------- 4. Ballot ----------

@@ -17,9 +17,11 @@ Until `config.js` has Firebase values, the site runs in demo mode with example b
 ## Files
 
 ```
-index.html       page layout and styles
-app.js           everything that happens on the page
-data.js          the 31 winter resorts and 7 June options (edit to add or change one)
+index.html       main page: Feb booking info, June in Europe summary and cards (main.js)
+main.js          names and comments for the main page
+archive.html     the winter options, ballots, group board and idea board (app.js)
+app.js           everything on the archive page
+data.js          the 31 winter resorts and 10 June options (edit to add or change one)
 config.js        Firebase settings and the list of names
 firestore.rules  who may write what (pasted into Firebase)
 ```
