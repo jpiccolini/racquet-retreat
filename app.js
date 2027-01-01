@@ -18,6 +18,9 @@ const SIZES = [
   { k: "4", t: "4 people", d: "Two rooms or one condo. Perfect doubles, and a shared pro gets affordable." },
   { k: "6", t: "6 people", d: "A condo or house. Rotating doubles, cheapest per person at rental and private-pro places." }];
 const CAPS = ["", "Hate it", "Not keen", "Fine", "Like it", "Love it"];
+// The group chose the last weekend in February. Ballots no longer ask for weekends.
+const CHOSEN_WEEKEND = "Feb 26–28";
+const CHOSEN_RESORT = "t-newk";   // John Newcombe Tennis Ranch, hosted by Michael
 const WEEKENDS = ["Feb 5–7", "Feb 12–14", "Feb 19–21", "Feb 26–28", "Mar 5–7", "Mar 12–14"];
 const LEVELS = ["Intensive", "Active", "Easygoing", "Go with the flow"];
 const BUDGETS = ["Under $750", "$750–$1,000", "$1,000–$1,300", "No firm cap"];
@@ -43,7 +46,7 @@ ballot.picks = ballot.picks.map((p) => (byId[p] ? p : ""));
 const saveDraft = () => store("rr27-draft", ballot);
 
 let ballots = {}, ideas = [], comments = [];
-const openTalk = new Set();                  // resort cards whose comments are open
+const openTalk = new Set(["june-talk"]);     // comment threads that are open (the June conversation starts open)
 
 // ---------- 2. Storage: Firebase, or a demo that lives in this browser ----------
 let api = null;   // { setBallot, addIdea, togglePlus, deleteIdea, addComment, deleteComment, uid }
@@ -120,17 +123,17 @@ $("who").addEventListener("click", (e) => { const b = e.target.closest("[data-me
 const needMe = (statusFn) => { if (me) return true; statusFn("Tap your name at the top first."); $("who").scrollIntoView({ behavior: "smooth", block: "center" }); return false; };
 
 // ---------- 3. Resort cards ----------
-function talkBlock(r) {
+function talkBlock(r, title = "Comments") {
   const list = comments.filter((c) => c.resortId === r.id);
   return `<details class="talk" data-talk="${r.id}" ${openTalk.has(r.id) ? "open" : ""}>
-    <summary>Comments${list.length ? `<span class="cmt-count">${list.length}</span>` : ""}</summary>
+    <summary>${esc(title)}${list.length ? `<span class="cmt-count">${list.length}</span>` : ""}</summary>
     <ul>${list.map((c) => `<li><b>${esc(c.by)}</b> ${esc(c.text)} <span class="incl">${when(c.createdAt)}</span>${c.uid === api?.uid ? ` <button type="button" class="linkbtn" data-delc="${c.id}">delete</button>` : ""}</li>`).join("") || '<li class="incl">No comments yet.</li>'}</ul>
     <form data-cform="${r.id}"><input type="text" maxlength="500" placeholder="${me ? "Add a comment as " + esc(me) : "Tap your name at the top to comment"}" aria-label="Comment on ${esc(r.name)}"><button class="btn" type="submit">Post</button></form>
   </details>`;
 }
-function renderSomeday() {
-  $("cards").innerHTML = R.filter((r) => r.sport === "someday").map((r) => {
-    const picked = ballot.picks.includes(r.id);
+function sideCards(sport) {
+  return R.filter((r) => r.sport === sport).map((r) => {
+    const picked = ballot.picks.includes(r.id), june = sport === "june";
     const chip = r.eng === "country" ? `<span class="tag eng">English-speaking</span>` : r.eng === "works" ? `<span class="tag eng">English works here</span>` : "";
     return `<article class="card is-someday" id="${r.id}">
       <div class="left">
@@ -140,19 +143,25 @@ function renderSomeday() {
         ${r.flag ? `<div class="flag">${esc(r.flag)}</div>` : ""}
         <div class="travel">✈ ${esc(r.travel)}</div>
         <div class="src">Sources: ${r.src.map((s) => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div>
-        <button type="button" class="pick-btn" data-pick="${r.id}" data-picked="${picked}">${picked ? "✓ In my picks" : "Add to my picks"}</button>
+        ${june ? "" : `<button type="button" class="pick-btn" data-pick="${r.id}" data-picked="${picked}">${picked ? "✓ In my picks" : "Add to my picks"}</button>`}
       </div>
       <dl class="kv right">
         <dt>Coaching</dt><dd>${esc(r.coach)}</dd>
         <dt>Rough cost</dt><dd class="num">${esc(r.price)}</dd>
-        <dt>Feb–Mar</dt><dd>${esc(r.season)}</dd>
+        <dt>${june ? "June" : "Feb–Mar"}</dt><dd>${esc(r.season)}</dd>
         <dt>Language</dt><dd>${esc(r.lang)}</dd>
       </dl>
       ${talkBlock(r)}
     </article>`;
   }).join("");
 }
+function renderSomeday() { $("cards").innerHTML = sideCards("someday"); }
+function renderJune() {
+  $("juneTalk").innerHTML = talkBlock({ id: "june-talk", name: "the June trip" }, "Group conversation");
+  $("juneCards").innerHTML = sideCards("june");
+}
 function renderCards() {
+  renderJune();
   const sd = view.sport === "someday";
   ["sizeSeg", "sortSeg", "legend"].forEach((id) => ($(id).hidden = sd));
   $("somedayIntro").hidden = !sd;
@@ -200,7 +209,7 @@ document.querySelectorAll("[data-sport]").forEach((b) => (b.onclick = () => { vi
 document.querySelectorAll("[data-size]").forEach((b) => (b.onclick = () => { view.size = b.dataset.size; setSeg("size", view.size); renderCards(); }));
 document.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => { view.sort = b.dataset.sort; setSeg("sort", view.sort); renderCards(); }));
 
-const cards = $("cards");
+function wireCards(cards) {
 cards.addEventListener("click", async (e) => {
   const p = e.target.closest("[data-pick]");
   if (p) {
@@ -222,6 +231,8 @@ cards.addEventListener("submit", async (e) => {
   try { openTalk.add(f.dataset.cform); await api.addComment(f.dataset.cform, text); input.value = ""; }
   catch (err) { alertCard(f, "Couldn't post that. Try again."); }
 });
+}
+wireCards($("cards")); wireCards($("june"));
 function alertCard(el, msg) { const s = document.createElement("span"); s.className = "status err"; s.textContent = " " + msg; el.after(s); setTimeout(() => s.remove(), 4000); }
 
 // ---------- 4. Ballot ----------
@@ -334,18 +345,16 @@ function renderPlan() {
   if (!list.length) { $("planBox").innerHTML = '<p class="empty">No ballots yet. The plan appears once the first one is saved.</p>'; return; }
   const A = analyze(list);
   const missing = NAMES.filter((n) => !list.some((b) => b.name === n));
-  const wkName = A.bestWk[1].length ? A.bestWk[0] : "No weekend picked yet";
-  const cant = list.map((b) => b.name).filter((n) => !A.bestWk[1].includes(n));
+  const wkCan = (A.wk.find((w) => w[0] === CHOSEN_WEEKEND) || [CHOSEN_WEEKEND, []])[1];
   const b = A.best, bk = A.backup, sizeAvg = A.sizes.find((s) => s[0] === A.bestSize);
   const topIdea = ideas.slice().sort((x, y) => (y.plus || []).length - (x.plus || []).length)[0];
   $("planBox").innerHTML = `
     <div class="plan-grid">
-      <div class="pick"><div class="k">Resort</div><div class="v">${b ? esc(byId[b.id].name) : "—"}</div><div class="why">${b ? `${b.p} pts · ${esc(byId[b.id].sport)} · ${money(b.fit.cost)} pp at ${A.bestSize}${b.fit.over.length ? " · over budget for " + esc(b.fit.over.join(", ")) : " · fits every budget"}` : "No this-spring picks yet"}</div></div>
-      <div class="pick"><div class="k">Weekend</div><div class="v">${esc(wkName)}</div><div class="why">${A.bestWk[1].length} of ${A.n} can go${cant.length && A.bestWk[1].length ? " · not " + esc(cant.join(", ")) : ""}</div></div>
-      <div class="pick"><div class="k">Group size</div><div class="v">${A.bestSize} people</div><div class="why">${sizeAvg[2] ? sizeAvg[1].toFixed(1) + " ★ average" : "No ratings yet"}</div></div>
+      <div class="pick decided"><div class="k">Resort · our choice</div><div class="v">${esc(byId[CHOSEN_RESORT].name)}</div><div class="why">New Braunfels, TX · hosted by Michael · condos this year</div></div>
+      <div class="pick decided"><div class="k">Weekend · our choice</div><div class="v">${esc(CHOSEN_WEEKEND)}</div><div class="why">Fri Feb 26 – Sun Feb 28${wkCan.length ? ` · ${wkCan.length} of ${A.n} ballots had it` : ""}</div></div>
+      <div class="pick decided"><div class="k">Group</div><div class="v">Michael's group</div><div class="why">13 yes so far, with spots still open · <a href="https://docs.google.com/spreadsheets/d/1yq2P4b4HwAzX04qx1FS4p9pimsmi-_VaoDzBVTAH5B8/edit?gid=2122293509#gid=2122293509" target="_blank" rel="noopener">signup sheet</a></div></div>
       <div class="pick"><div class="k">Style</div><div class="v">${esc(A.levelMode && A.levelMode[1] ? A.levelMode[0] : "Flexible")}</div><div class="why">${esc(A.sportMode[1] ? A.sportMode[0] : "")}${A.tightest < Infinity ? " · tightest budget " + money(A.tightest) : ""}</div></div>
     </div>
-    ${bk ? `<p class="sub" style="margin:0">Backup: <b>${esc(byId[bk.id].name)}</b> (${bk.p} pts, ${money(bk.fit.cost)} pp at ${A.bestSize}).</p>` : ""}
     ${topIdea && (topIdea.plus || []).length ? `<p class="sub" style="margin:0">Most-liked idea: “${esc(topIdea.text)}” (${topIdea.plus.length} +1)</p>` : ""}
     <p class="waiting">${A.n} of ${NAMES.length} ballots in${missing.length ? ". Still waiting on " + esc(missing.join(", ")) : ". Everyone has voted"}.</p>`;
 }

@@ -211,6 +211,15 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
 .talk input{flex:1 1 220px}
 .talk .btn{font-size:15px;padding:6px 12px}
 .cmt-count{display:inline-block;font-size:12px;font-weight:700;background:var(--ball);color:var(--ball-ink);border-radius:4px;padding:0 6px;margin-left:6px}
+.decided-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;background:var(--ball);color:var(--ball-ink);border-radius:10px;padding:10px 14px;font-size:15px}
+.decided-banner b{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.pick.decided{border-left-color:var(--ball);background:linear-gradient(90deg,color-mix(in srgb,var(--ball) 22%,transparent),transparent 70%)}
+.locked{background:var(--bg);border:1.5px solid var(--court);border-radius:10px;padding:8px 12px;font-size:14px}
+.june-intro{background:var(--surface);border:1.5px dashed var(--court);border-radius:12px;padding:14px 16px;display:grid;gap:8px;margin-bottom:14px;font-size:14.5px}
+.june-intro p{margin:0}
+.june-intro ul{margin:0;padding-left:20px;display:grid;gap:3px}
+#juneTalk .talk{border-top:0;padding-top:0}
+#juneTalk summary{font-size:15px}
 .demo{background:var(--clay-bg);color:var(--clay);border-radius:8px;padding:8px 12px;font-size:13.5px;font-weight:600;margin-top:14px}
 </style>
 </head>
@@ -218,9 +227,10 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
 <div class="wrap">
 <div id="demoNote"></div>
 <header class="hero">
-  <div class="eyebrow">Winter weekend · February–March 2027 · 2 nights, Fri–Sun</div>
+  <div class="eyebrow">John Newcombe Tennis Ranch · Fri Feb 26 – Sun Feb 28, 2027</div>
   <h1>Racquet <span class="ball">Retreat</span> 2027</h1>
   <p class="lede">Twenty-one tennis and pickleball trips for this winter, plus ten someday ideas, for a group coming in from Colorado, the DC area and Florida. Each one is checked against the resort's own pages and priced per person for a group of 2, 4 or 6. Read the cards, then fill in your ballot at the bottom. <span id="ledeEnd">Your ballot, ideas and comments show up for the whole group as soon as you save them.</span></p>
+  <div class="decided-banner"><b>It's set: Newcombe, Feb 26–28</b><span>We're joining Michael's group at the John Newcombe Tennis Ranch in New Braunfels, Texas, Friday the 26th to Sunday the 28th. How to book is just below.</span></div>
   <div class="whoami"><span class="ctl-label">You are</span><div class="roster" id="who" role="group" aria-label="Pick your name"></div><span class="status" id="whoHint"></span></div>
   <div class="keyfacts">
     <div><b>Prices are per person</b>2 nights unless a card says otherwise: lodging, food and program. Flights not included.</div>
@@ -228,6 +238,37 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
     <div><b>Estimates</b>Few resorts publish Feb 2027 rates yet. Treat costs as ±15% until we get quotes.</div>
   </div>
 </header>
+
+<section id="book">
+  <div class="sechead"><div>
+    <h2>How to book</h2>
+    <p class="sub">From Michael, this year's host from Colorado. He's asked everyone to book sooner rather than later.</p>
+  </div></div>
+  <div class="howto">
+    <div>
+      <ol class="steps">
+        <li><b>Check in on the <a href="https://docs.google.com/spreadsheets/d/1yq2P4b4HwAzX04qx1FS4p9pimsmi-_VaoDzBVTAH5B8/edit?gid=2122293509#gid=2122293509" target="_blank" rel="noopener">signup sheet</a>.</b> Thirteen people have said yes so far and get first claim on a spot. After that, Michael opens the remaining spots. Nudge anyone you'd like to come, especially first-timers.</li>
+        <li><b>Call Newcombe at <a href="tel:+18004446204">800-444-6204</a></b> (main line <a href="tel:+18306259105">830-625-9105</a>). Book Friday 2/26 to Sunday 2/28 and mention Michael's name to join the group. It's condos this year, no casitas. If you want a single room, say so: two people have singles so far.</li>
+        <li><b>Rooming together?</b> Put each other in the sheet's Roomie column. It helps with driving plans later.</li>
+        <li><b>Book your flight soon.</b> Being on the same flight helps but isn't required.</li>
+        <li><b>Set your status on the sheet:</b> Booked, Flight, Roomies (optional) and Driving in TX.</li>
+        <li><b>Reply all with a rah-rah message.</b> Michael will lead the planning for the details from there.</li>
+      </ol>
+    </div>
+    <div>
+      <dl class="lists">
+        <dt>Michael's flights</dt>
+        <dd>Southwest 2240, Denver → San Antonio, Fri Feb 26, 11:40 am – 2:55 pm.<br>Southwest 1314, San Antonio → Denver, Sun Feb 28, 6:35 – 7:50 pm.<br><span class="incl">$392 round trip with taxes and fees.</span></dd>
+        <dt>Jim and Russell</dt>
+        <dd>Rooming together. Flying into Austin Thursday evening, Feb 25, staying the night in town, then taking an Uber to the ranch.</dd>
+        <dt>Ben and Stephen</dt>
+        <dd>Maybe joining.</dd>
+        <dt>Getting there</dt>
+        <dd>The ranch is at 325 Mission Valley Rd, New Braunfels, about 45 min from San Antonio or Austin airports.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
 <section id="howto">
   <div class="howto">
@@ -237,7 +278,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
         <li>Browse the <b>Tennis</b>, <b>Pickleball</b> and <b>Someday</b> tabs under "The options."</li>
         <li>Tap <b>2</b>, <b>4</b> or <b>6</b> to see prices for that size group, and sort by <b>Most hours</b> or <b>Lowest cost</b>.</li>
         <li>Tap <b>Add to my picks</b> on up to five places you like. Open <b>What we checked</b> on a card for details and sources.</li>
-        <li>Scroll to <b>Your ballot</b>: choose your name, put your picks in order, rate each group size, and add your play level, budget and the weekends that work.</li>
+        <li>Scroll to <b>Your ballot</b>: choose your name, put your picks in order, rate each group size, and add your play level and budget. The weekend is already set.</li>
         <li id="step5">Tap <b>Save my ballot</b>. It shows up on the group board right away, and you can change it any time. Add ideas on the <b>Idea board</b> and comments on any resort card.</li>
       </ol>
     </div>
@@ -250,6 +291,8 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
         <dd>The same mix for pickleball. The biggest setups are JW Desert Ridge in Phoenix (17 courts), Horseshoe Bay (14) and Palmas del Mar in Puerto Rico (12).</dd>
         <dt>Someday · 10</dt>
         <dd>Ideas for a future trip, not this spring: Mexico, Spain, France, Portugal, Antigua and England.</dd>
+        <dt>June in Europe · 7</dt>
+        <dd>The next conversation: June tennis, mostly in France, plus Russell's Vilnius idea. Comment on the cards and talk it over at the bottom of the page.</dd>
       </dl>
       <p class="note">Every card shows how much coached or organized play you get each day and an estimated cost per person, flights not included. Travel notes cover getting there from Denver, DC and Florida. Garden of the Gods is a drive for the Colorado crew, and Saddlebrook is a drive for most of Florida. Jim will get real quotes for the top picks.</p>
     </div>
@@ -258,8 +301,8 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
 
 <section id="plan">
   <div class="sechead"><div>
-    <h2>Where we're leaning</h2>
-    <p class="sub">Worked out from everyone's saved ballots. It changes as ballots come in.</p>
+    <h2>Where we landed</h2>
+    <p class="sub">The resort and weekend are set. Group size and style still come from everyone's saved ballots.</p>
   </div></div>
   <div class="plan" id="planBox"><p class="empty">No ballots yet. The plan appears once the first one is saved.</p></div>
 </section>
@@ -309,6 +352,20 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
 
   <div class="someday-intro" id="somedayIntro" hidden><b>* Someday options:</b> future trips, not a fit for this spring. Most suit 4–7 nights, so prices here are rough per-person figures for the stay noted, before flights.</div>
   <div class="cards" id="cards"></div>
+</section>
+
+<section id="june">
+  <div class="sechead"><div>
+    <h2>Next up: June tennis in Europe</h2>
+    <p class="sub">A second trip to talk about. Same idea as the winter one: read the cards, comment on the ones you like, and say what works for you in the conversation.</p>
+  </div></div>
+  <div class="june-intro">
+    <p>Mostly France, from a Riviera academy to an Alpine tennis village, with Paris at Roland-Garros time and Dijon as a base. Russell added Vilnius: tennis we piece together ourselves, plus kayaking, ballooning, beer cellars and café food.</p>
+    <p><b>To get us started, post in the conversation:</b></p>
+    <ul><li>Which weeks in June work for you, and how many nights</li><li>Camp week, or our own tennis plus sightseeing</li><li>Which places you'd go for, and what's missing</li></ul>
+    <div id="juneTalk"></div>
+  </div>
+  <div class="cards" id="juneCards"></div>
 </section>
 
 <section id="vote">
@@ -366,8 +423,9 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
     </fieldset>
 
     <fieldset>
-      <legend>Weekends that work</legend>
-      <div class="chips">
+      <legend>Weekend</legend>
+      <p class="locked">Set for <b>Feb 26–28</b>, the last weekend in February. Nothing to choose here.</p>
+      <div class="chips" hidden>
         <label><input type="checkbox" name="wk" id="wk-1" value="Feb 5–7"> Feb 5–7</label>
         <label><input type="checkbox" name="wk" id="wk-2" value="Feb 12–14"> Feb 12–14 <span class="incl">(Valentine's Sun · Presidents' Day Mon)</span></label>
         <label><input type="checkbox" name="wk" id="wk-3" value="Feb 19–21"> Feb 19–21</label>
@@ -403,7 +461,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid 
 </section>
 
 <footer>
-  Checked November 3, 2026 against resort websites, Tennis Resorts Online, Kayak and guest reviews. Source links sit inside each card. Call before booking: Newcombe, Horseshoe Bay and Omni price groups by quote.
+  June options checked January 1, 2027; prices in euros are from the camps' own pages, with rough dollar figures. Winter options checked November 3, 2026 against resort websites, Tennis Resorts Online, Kayak and guest reviews. Source links sit inside each card. Call before booking: Newcombe, Horseshoe Bay and Omni price groups by quote.
 </footer>
 </div>
 

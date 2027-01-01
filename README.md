@@ -1,6 +1,6 @@
 # Racquet Retreat 2027
 
-The planning site for the February–March 2027 tennis and pickleball weekend. Friends open the link, tap their name, and:
+The planning site for the 2027 tennis and pickleball weekend, now set for **Feb 26–28, 2027**, plus a second conversation about **June tennis in Europe**. Friends open the link, tap their name, and:
 
 - save a ballot (top 5 resorts, group size, play level, budget, weekends)
 - post ideas on the **Idea board** and +1 each other's
@@ -19,7 +19,7 @@ Until `config.js` has Firebase values, the site runs in demo mode with example b
 ```
 index.html       page layout and styles
 app.js           everything that happens on the page
-data.js          the 31 resorts (edit to add or change one)
+data.js          the 31 winter resorts and 7 June options (edit to add or change one)
 config.js        Firebase settings and the list of names
 firestore.rules  who may write what (pasted into Firebase)
 ```
@@ -32,6 +32,12 @@ firestore.rules  who may write what (pasted into Firebase)
 4. **GitHub and Render:** commit and push with GitHub Desktop. Render → New → Static Site → this repo, Build Command blank, Publish Directory `.`.
 5. **Authorized domain:** Firebase → Authentication → Settings → Authorized domains → add your `….onrender.com` domain.
 6. Send the link to the group.
+
+## The weekend and the June trip
+
+The weekend is set in `app.js` (`CHOSEN_WEEKEND`) and in the header of `index.html`. The ballot no longer asks for weekends; earlier answers stay saved.
+
+The June cards are the `sport:"june"` entries at the end of `data.js`. Their comments and the June group conversation use the existing comments collection (the conversation is stored under `june-talk`), so the Firestore rules don't change.
 
 ## Changing the names
 
