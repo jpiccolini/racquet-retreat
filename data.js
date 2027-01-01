@@ -2,7 +2,7 @@
 export const R = [
 // ---------- TENNIS ----------
 {id:"t-newk",sport:"tennis",name:"John Newcombe Tennis Ranch",place:"New Braunfels, TX",
- flag:"Our choice for Feb 26–28. Book by phone (800-444-6204) and mention Michael's name. See \"How to book\" at the top.",
+ flag:"Our choice for Feb 26–28. Book by phone (800-444-6204) and mention Michael Matheson's name. See \"How to book\" at the top.",
  travel:"Fly into Austin or San Antonio, then about 45 min by car. Nonstops from Denver, DC and Orlando.",
  desc:"The classic camp weekend: drills, live-ball and a doubles competition, then buffet dinner and karaoke in the Aussie Bar. We'd join a communal camp, so even a small group gets a full social scene.",
  hrs:[2,6,3],plus:true,hrsNote:"2+ Fri, 6+ Sat, 3+ Sun; guests report 11–14 hrs total.",

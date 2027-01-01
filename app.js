@@ -350,7 +350,7 @@ function renderPlan() {
   const topIdea = ideas.slice().sort((x, y) => (y.plus || []).length - (x.plus || []).length)[0];
   $("planBox").innerHTML = `
     <div class="plan-grid">
-      <div class="pick decided"><div class="k">Resort · our choice</div><div class="v">${esc(byId[CHOSEN_RESORT].name)}</div><div class="why">New Braunfels, TX · hosted by Michael · condos this year</div></div>
+      <div class="pick decided"><div class="k">Resort · our choice</div><div class="v">${esc(byId[CHOSEN_RESORT].name)}</div><div class="why">New Braunfels, TX · hosted by Michael Matheson · condos this year</div></div>
       <div class="pick decided"><div class="k">Weekend · our choice</div><div class="v">${esc(CHOSEN_WEEKEND)}</div><div class="why">Fri Feb 26 – Sun Feb 28${wkCan.length ? ` · ${wkCan.length} of ${A.n} ballots had it` : ""}</div></div>
       <div class="pick decided"><div class="k">Group</div><div class="v">Michael's group</div><div class="why">13 yes so far, with spots still open · <a href="https://docs.google.com/spreadsheets/d/1yq2P4b4HwAzX04qx1FS4p9pimsmi-_VaoDzBVTAH5B8/edit?gid=2122293509#gid=2122293509" target="_blank" rel="noopener">signup sheet</a></div></div>
       <div class="pick"><div class="k">Style</div><div class="v">${esc(A.levelMode && A.levelMode[1] ? A.levelMode[0] : "Flexible")}</div><div class="why">${esc(A.sportMode[1] ? A.sportMode[0] : "")}${A.tightest < Infinity ? " · tightest budget " + money(A.tightest) : ""}</div></div>
